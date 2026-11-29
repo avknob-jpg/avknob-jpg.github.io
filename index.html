@@ -17,13 +17,13 @@
 /* Витрина веб-мастера. Палитра задаётся тремя переменными в :root – их меняет сборка (vitrina.mjs). */
 :root{
   --accent:#0C7A58; --ink:#10201A; --soft:#EDF5F1;
-  --paper:#FFFFFF; --line:#E7E8EE; --ink-2:#5B5D68; --ink-3:#8E909A;
+  --paper:#FFFFFF; --line:#E7E8EE; --ink-2:#5B5D68; --ink-3:#626670;
   --display:"Unbounded",system-ui,sans-serif; --body:"Golos Text",system-ui,sans-serif;
   --r:22px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
@@ -34,7 +34,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin
 /* шапка */
 .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 .top.scrolled{border-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--display);text-decoration:none}
 .brand i{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font:700 13px/1 var(--display);font-style:normal}
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font:600 15px/1 var(--body);border-radius:999px;padding:15px 22px;transition:transform .2s,box-shadow .2s,background .2s}
@@ -61,7 +61,7 @@ h1 em{font-style:normal;color:var(--accent)}
 /* живые телефоны: скриншот сайта прокручивается внутри рамки */
 .phone{position:relative;width:var(--pw,250px);aspect-ratio:9/19.2;border-radius:calc(var(--pw,250px) * .14);background:#0E0F13;padding:calc(var(--pw,250px) * .035);box-shadow:0 40px 60px -30px rgba(20,21,26,.45),inset 0 0 0 2px #2A2C33}
 .phone .screen{position:relative;width:100%;height:100%;border-radius:calc(var(--pw,250px) * .11);overflow:hidden;background:var(--soft)}
-.phone .screen img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform;animation:scrollshot var(--dur,22s) ease-in-out infinite alternate;animation-play-state:paused}
+.phone .screen img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform;animation:scrollshot 5s ease-in-out 1 both;animation-play-state:paused}
 .phone.live .screen img{animation-play-state:running}
 .phone .notch{position:absolute;top:calc(var(--pw,250px) * .055);left:50%;transform:translateX(-50%);width:28%;height:calc(var(--pw,250px) * .06);background:#0E0F13;border-radius:999px;z-index:2}
 @keyframes scrollshot{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(var(--shift,-70%))}}
@@ -72,6 +72,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .fan .phone:nth-child(2){--pw:clamp(150px,16vw,206px);transform:translate(-118%,-42%) rotate(-7deg);z-index:2;opacity:.96}
 .fan .phone:nth-child(3){--pw:clamp(150px,16vw,206px);transform:translate(18%,-40%) rotate(7deg);z-index:1;opacity:.96}
 .fan::before{content:"";position:absolute;inset:8% 6%;border-radius:50%;background:radial-gradient(closest-side,var(--soft),transparent 72%)}
+@media(max-width:460px){.fan .phone:nth-child(2){transform:translate(-92%,-42%) rotate(-7deg)}.fan .phone:nth-child(3){transform:translate(-8%,-40%) rotate(7deg)}}
 .fan.empty{display:grid;place-items:center;background:var(--soft);border-radius:var(--r);color:var(--ink-3);text-align:center;padding:24px}
 
 /* разделы */
@@ -105,6 +106,8 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .quote{margin:22px 0 0;padding:18px 20px;border-radius:16px;background:var(--soft);font-size:16px}
 .quote cite{display:block;margin-top:8px;font-style:normal;color:var(--ink-3);font-size:14px}
 .case-text .open{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;color:var(--accent);text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.case-preview-note{color:var(--ink-3);font-size:14px}
 .case-text .open:hover{text-decoration:underline}
 
 /* услуги */
@@ -138,18 +141,30 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .chat .who small{display:block;font-weight:400;color:#2FA35A;font-size:12px}
 .bubble{margin:16px 0 4px auto;max-width:88%;background:var(--accent);color:#fff;border-radius:18px 18px 4px 18px;padding:12px 14px;font-size:15px;line-height:1.45}
 .bubble-time{text-align:right;font-size:11px;color:var(--ink-3)}
-.typing{display:flex;gap:4px;margin-top:14px;padding:10px 14px;background:var(--soft);border-radius:18px 18px 18px 4px;width:fit-content}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);animation:dot 1.2s infinite}
-.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
-@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+
 
 footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-size:15px;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;max-width:calc(100% - 32px);visibility:hidden}
 .toast.show{transform:translate(-50%,0);visibility:visible}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-#booking,#works,#write{scroll-margin-top:90px}
+.motion .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.motion .reveal.in,.motion .reveal:focus-within{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.motion .reveal{opacity:1;transform:none;transition:none}}
+section[id]{scroll-margin-top:calc(var(--header-height, 104px) + 16px)}
+.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.brand i{flex:none}
+.top .btn{min-height:44px;text-align:center}
+h1,h2,h3{overflow-wrap:anywhere}
+@media(max-width:780px){
+  .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding-top:6px}
+  .top nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;gap:0 12px}
+  .brand{font-size:12px}
+  .top .btn{padding-inline:12px}
+}
+@media(max-width:360px){.top nav a{font-size:13px}.top nav{gap:0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.toast,.top{transition:none}}
 .booking-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:center;gap:clamp(24px,5vw,70px);background:var(--soft);border-radius:var(--r);padding:clamp(22px,5vw,64px)}
 .booking-demo h2{font-family:var(--display);font-size:clamp(23px,3vw,40px);line-height:1.2;margin:8px 0 0}
 .booking-demo p{color:var(--ink-2);max-width:45ch;margin:16px 0 24px}
@@ -162,6 +177,11 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><i id="brandInit"></i><span id="brandName"></span></a>
+  <nav aria-label="Разделы сайта">
+    <a href="#booking">Онлайн-запись</a>
+    <a href="#works">Работы</a>
+    <a href="#services">Цены</a>
+  </nav>
   <a class="btn btn-main" href="#write">Обсудить проект</a>
 </div></header>
 
@@ -183,7 +203,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
         <div class="eyebrow">Мини-приложения</div>
         <h2>Онлайн-запись для автосервиса</h2>
         <p>Клиент выбирает услугу, день и свободное время, затем получает подтверждение. Сотрудник видит запись в календаре.</p>
-        <a class="btn btn-main" href="https://auto-booking-demo-gbewre.aromaticcoach17.chatgpt.site/" target="_blank" rel="noopener">Попробовать демо</a>
+        <a class="btn btn-main" href="booking-demo/">Попробовать демо</a>
       </div>
       <video controls playsinline preload="none" poster="assets/booking-preview.png" aria-label="Видео о работе онлайн-записи">
         <source src="assets/booking-demo.mp4" type="video/mp4">
@@ -222,7 +242,6 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
       <div class="who"><span id="chatAva"></span><div><span id="chatName"></span><small>в сети</small></div></div>
       <div class="bubble" id="bubble"></div>
       <div class="bubble-time">сейчас</div>
-      <div class="typing"><i></i><i></i><i></i></div>
     </div>
   </section>
 </main>
@@ -230,7 +249,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 <footer class="wrap"><span id="foot"></span><span></span><span>Сайт собран с Claude Code</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="data" type="application/json">{"name":"Анатолий Караулов","city":"по всей России","cityIn":"России","photo":"assets/photo.webp","palette":"Б","messengers":{"telegram":"KavNewBot","whatsapp":"79538886444","max":"https://max.ru/u/f9LHodD0cOIkaRTK8IHu3XqqA6Yo7V1cujLwDhw5flDx1Qu6RXmUBEVC8HE","bot":"https://t.me/vibesite_seller_bot"},"message":"Здравствуйте! Хочу обсудить проект для моего бизнеса.","services":[{"title":"Сайт-одностраничник","desc":"Сайт под ключ: оффер, услуги, цены, кнопка связи.","price":"от 7 000 ₽"},{"title":"Перенос на Тильду","desc":"Переношу готовый сайт в Тильду и подключаю домен.","price":"от 3 000 ₽"},{"title":"Доработки","desc":"Правки текстов, блоков и картинок на готовом сайте.","price":"по запросу"}],"cases":[{"title":"Брутал Фло","niche":"цветы с доставкой","city":"Новосибирск","url":"https://avknob-jpg.github.io/brutal-flo/","kind":"demo","about":"Одностраничник цветочной студии: каталог букетов и заказ в один клик.","desktop":"assets/case-avknob-jpg-github-io-brutal-flo-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-brutal-flo-mobile.webp"},{"title":"Гудлак","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/gudlak/","kind":"demo","about":"Сайт студии маникюра: услуги, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-gudlak-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-gudlak-mobile.webp"},{"title":"Noak Nails","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/noak-nails/","kind":"demo","about":"Сайт студии маникюра с портфолио работ и записью.","desktop":"assets/case-avknob-jpg-github-io-noak-nails-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-noak-nails-mobile.webp"},{"title":"Клиника Артура Арменовича","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/dent-artur-nsk/","kind":"demo","about":"Сайт стоматологической клиники: услуги, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-dent-artur-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-dent-artur-nsk-mobile.webp"},{"title":"АРТ Смайл","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/art-smile-stomatologiya-nsk/","kind":"demo","about":"Сайт стоматологии: лечение, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-mobile.webp"},{"title":"Студия танцев «Пульс»","niche":"студия танцев","city":"Новосибирск","url":"https://avknob-jpg.github.io/pulse-demo/","kind":"demo","about":"Сайт студии танцев: направления, расписание, пробное занятие.","mobile":"assets/case-avknob-jpg-github-io-pulse-demo-mobile.webp","desktop":"assets/case-avknob-jpg-github-io-pulse-demo-desktop.webp"},{"title":"Перфоманс авто","niche":"детейлинг","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-performans/","kind":"demo","about":"Сайт детейлинг-центра: услуги, цены и заявка на расчёт.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-performans-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-performans-mobile.webp"},{"title":"Тануки","niche":"детейлинг","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-tanuki/","kind":"demo","about":"Сайт детейлинг-студии: работы, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-mobile.webp"},{"title":"Кватро Моторс","niche":"автосервис Audi","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-kvatro-motors/","kind":"demo","about":"Сайт сервиса Audi: услуги, диагностика и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-mobile.webp"},{"title":"Pitstop","niche":"автосервис","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-pitstop/","kind":"demo","about":"Сайт автосервиса: ходовая, диагностика, ТО и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-mobile.webp"}]}</script>
+<script id="data" type="application/json">{"name":"Анатолий Караулов","city":"по всей России","cityIn":"России","photo":"assets/photo.webp","palette":"Б","messengers":{"telegram":"KavNewBot","whatsapp":"79538886444","max":"https://max.ru/u/f9LHodD0cOIkaRTK8IHu3XqqA6Yo7V1cujLwDhw5flDx1Qu6RXmUBEVC8HE","bot":"https://t.me/vibesite_seller_bot"},"message":"Здравствуйте! Хочу обсудить проект для моего бизнеса.","services":[{"title":"Сайт-одностраничник","desc":"Сайт под ключ: оффер, услуги, цены, кнопка связи.","price":"от 7 000 ₽"},{"title":"Перенос на Тильду","desc":"Переношу готовый сайт в Тильду и подключаю домен.","price":"от 3 000 ₽"},{"title":"Доработки","desc":"Правки текстов, блоков и картинок на готовом сайте.","price":"по запросу"}],"cases":[{"title":"Брутал Фло","niche":"цветы с доставкой","city":"Новосибирск","url":"https://avknob-jpg.github.io/brutal-flo/","kind":"demo","about":"Одностраничник цветочной студии: каталог букетов и заказ в один клик.","desktop":"assets/case-avknob-jpg-github-io-brutal-flo-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-brutal-flo-mobile.webp"},{"title":"Гудлак","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/gudlak/","kind":"demo","about":"Сайт студии маникюра: услуги, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-gudlak-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-gudlak-mobile.webp"},{"title":"Noak Nails","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/noak-nails/","kind":"demo","about":"Сайт студии маникюра с портфолио работ и записью.","desktop":"assets/case-avknob-jpg-github-io-noak-nails-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-noak-nails-mobile.webp"},{"title":"Клиника Артура Арменовича","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/dent-artur-nsk/","kind":"demo","about":"Сайт стоматологической клиники: услуги, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-dent-artur-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-dent-artur-nsk-mobile.webp"},{"title":"АРТ Смайл","niche":"стоматология","city":"Новосибирск","kind":"demo","about":"Сайт стоматологии: лечение, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-mobile.webp"},{"title":"Студия танцев «Пульс»","niche":"студия танцев","city":"Новосибирск","url":"https://avknob-jpg.github.io/pulse-demo/","kind":"demo","about":"Сайт студии танцев: направления, расписание, пробное занятие.","mobile":"assets/case-avknob-jpg-github-io-pulse-demo-mobile.webp","desktop":"assets/case-avknob-jpg-github-io-pulse-demo-desktop.webp"},{"title":"Перфоманс авто","niche":"детейлинг","city":"Новосибирск","kind":"demo","about":"Сайт детейлинг-центра: услуги, цены и заявка на расчёт.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-performans-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-performans-mobile.webp"},{"title":"Тануки","niche":"детейлинг","city":"Новосибирск","kind":"demo","about":"Сайт детейлинг-студии: работы, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-mobile.webp"},{"title":"Кватро Моторс","niche":"автосервис Audi","city":"Новосибирск","kind":"demo","about":"Сайт сервиса Audi: услуги, диагностика и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-mobile.webp"},{"title":"Pitstop","niche":"автосервис","city":"Новосибирск","kind":"demo","about":"Сайт автосервиса: ходовая, диагностика, ТО и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-mobile.webp"}]}</script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById('data').textContent);
@@ -279,29 +298,33 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-copy]'); if (!a) return;
-    try { navigator.clipboard.writeText(msg); toast('Текст сообщения скопирован – вставьте его в чат MAX'); } catch (_) {}
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(msg).then(
+      () => toast('Текст сообщения скопирован - вставьте его в чат MAX'),
+      () => toast('Введите сообщение в чате MAX')
+    );
   });
 
   // живой телефон
-  const phone = (c, dur) => `<div class="phone" style="--dur:${dur}s"><div class="notch"></div><div class="screen">${c.mobile ? `<img src="${esc(c.mobile)}" alt="Сайт ${esc(c.title)} на телефоне" loading="lazy" data-shift>` : ''}</div></div>`;
+  const phone = (c) => `<div class="phone"><div class="notch"></div><div class="screen">${c.mobile ? `<img src="${esc(c.mobile)}" alt="Сайт ${esc(c.title)} на телефоне" loading="lazy" data-shift>` : ''}</div></div>`;
   const fan = $('fan');
   const withShots = cases.filter((c) => c.mobile);
-  if (withShots.length) fan.innerHTML = withShots.slice(0, 3).map((c, i) => phone(c, 20 + i * 4)).join('');
+  if (withShots.length) fan.innerHTML = withShots.slice(0, 3).map(phone).join('');
   else { fan.classList.add('empty'); fan.textContent = 'Здесь появятся ваши работы: скажите Клоду «добавь в витрину сайт …»'; }
 
   const story = (c) => [['Задача', c.task], ['Что сделал', c.did], ['Результат', c.result]].filter(([, v]) => v).map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
-  const renderCases = (items) => items.map((c, i) => `
+  const renderCases = (items) => items.map((c) => `
     <article class="case reveal">
       <div class="devices${c.desktop ? '' : ' solo'}">
         ${c.desktop ? `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc((c.url || '').replace(/^https?:\/\//, ''))}</span></div><img src="${esc(c.desktop)}" alt="Сайт ${esc(c.title)}" loading="lazy"></div>` : ''}
-        ${c.mobile ? phone(c, 18 + (i % 3) * 3) : ''}
+        ${c.mobile ? phone(c) : ''}
       </div>
       <div class="case-text">
         <div class="meta"><span class="badge ${c.kind === 'real' ? 'real' : c.kind === 'study' ? 'study' : 'demo'}">${c.kind === 'real' ? 'Реальный заказ' : c.kind === 'study' ? 'Учебный кейс' : 'Демо-проект'}</span>${esc([c.niche, c.city].filter(Boolean).join(' · '))}</div>
         <h3>${esc(c.title)}</h3>
         ${story(c) ? `<ul class="story">${story(c)}</ul>` : c.about ? `<p style="color:var(--ink-2);margin:14px 0 0">${esc(c.about)}</p>` : ''}
         ${c.quote ? `<blockquote class="quote">«${esc(c.quote)}»<cite>${esc(c.quoteAuthor || 'владелец')}</cite></blockquote>` : ''}
-        ${c.url ? `<a class="open" href="${esc(c.url)}" target="_blank" rel="noopener">Открыть сайт →</a>` : ''}
+        ${c.url ? `<a class="open" href="${esc(c.url)}" target="_blank" rel="noopener">Открыть сайт <span class="sr-only">${esc(c.title)}</span> →</a>` : '<p class="case-preview-note">Доступен скриншот сайта</p>'}
       </div>
     </article>`).join('') || '<p style="color:var(--ink-3)">Работы появятся здесь.</p>';
 
@@ -322,10 +345,17 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   // сдвиг прокрутки внутри телефона = высота скриншота минус экран
   const fit = (img) => { const s = img.parentElement; const h = img.getBoundingClientRect().height, sh = s.getBoundingClientRect().height; if (h > sh) img.style.setProperty('--shift', `${-((h - sh) / h) * 100}%`); };
   document.querySelectorAll('[data-shift]').forEach((img) => { if (img.complete) fit(img); else img.addEventListener('load', () => fit(img)); });
+  const header = document.querySelector('.top');
+  if ('ResizeObserver' in window) {
+    const size = new ResizeObserver(() => document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px'));
+    size.observe(header);
+  }
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion');
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.target.classList.contains('phone')) e.target.classList.toggle('live', e.isIntersecting);
     else if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15 });
+  }), { threshold: .01 });
   document.querySelectorAll('.phone,.reveal').forEach((el) => io.observe(el));
   addEventListener('scroll', () => document.querySelector('.top').classList.toggle('scrolled', scrollY > 8), { passive: true });
 })();
