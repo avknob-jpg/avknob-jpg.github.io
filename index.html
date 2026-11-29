@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Анатолий Караулов – сайты для малого бизнеса, по всей России</title>
-<meta name="description" content="Соберу готовое демо вашего сайта до разговора – вы смотрите результат, а потом решаете.">
-<meta property="og:title" content="Анатолий Караулов – сайты для малого бизнеса, по всей России">
-<meta property="og:description" content="Соберу готовое демо вашего сайта до разговора – вы смотрите результат, а потом решаете.">
+<title>Анатолий Караулов – сайты и онлайн-запись для малого бизнеса</title>
+<meta name="description" content="Разрабатываю сайты и мини-приложения для онлайн-записи. Посмотрите примеры работ и попробуйте демо автосервиса.">
+<meta property="og:title" content="Анатолий Караулов – сайты и онлайн-запись для малого бизнеса">
+<meta property="og:description" content="Разрабатываю сайты и мини-приложения для онлайн-записи. Посмотрите примеры работ и попробуйте демо автосервиса.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/case-avknob-jpg-github-io-brutal-flo-desktop.webp">
 <meta name="color-scheme" content="light">
@@ -149,33 +149,60 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+#booking,#works,#write{scroll-margin-top:90px}
+.booking-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:center;gap:clamp(24px,5vw,70px);background:var(--soft);border-radius:var(--r);padding:clamp(22px,5vw,64px)}
+.booking-demo h2{font-family:var(--display);font-size:clamp(23px,3vw,40px);line-height:1.2;margin:8px 0 0}
+.booking-demo p{color:var(--ink-2);max-width:45ch;margin:16px 0 24px}
+.booking-demo video{display:block;width:100%;max-height:470px;aspect-ratio:9/16;background:var(--ink);border-radius:16px;object-fit:contain}
+.all-works summary{cursor:pointer;width:fit-content;font-weight:700;color:var(--accent);padding:16px 0}
+.all-works[open] summary{margin-bottom:12px}
+@media(max-width:640px){.booking-demo{grid-template-columns:1fr}.booking-demo video{width:min(100%,260px)}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><i id="brandInit"></i><span id="brandName"></span></a>
-  <a class="btn btn-main" href="#write">Написать</a>
+  <a class="btn btn-main" href="#write">Обсудить проект</a>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <div>
       <span class="hello" id="hello"></span>
-      <h1 id="h1"></h1>
-      <p class="lead" id="lead"></p>
-      <div class="cta" data-cta></div>
+      <h1>Сайты и <em>онлайн-запись</em> для малого бизнеса</h1>
+      <p class="lead">Разрабатываю сайты, на которых клиенты знакомятся с вашими услугами, и мини-приложения, где они выбирают время и записываются онлайн.</p>
+      <div class="cta"><a class="btn btn-main" href="#works">Посмотреть сайты</a><a class="btn btn-ghost" href="#booking">Онлайн-запись</a></div>
       <div class="facts" id="facts"></div>
     </div>
     <div class="fan" id="fan" aria-label="Мои работы"></div>
   </section>
 
+  <section class="block" id="booking">
+    <div class="booking-demo">
+      <div>
+        <div class="eyebrow">Мини-приложения</div>
+        <h2>Онлайн-запись для автосервиса</h2>
+        <p>Клиент выбирает услугу, день и свободное время, затем получает подтверждение. Сотрудник видит запись в календаре.</p>
+        <a class="btn btn-main" href="https://auto-booking-demo-gbewre.aromaticcoach17.chatgpt.site/" target="_blank" rel="noopener">Попробовать демо</a>
+      </div>
+      <video controls playsinline preload="none" poster="assets/booking-preview.png" aria-label="Видео о работе онлайн-записи">
+        <source src="assets/booking-demo.mp4" type="video/mp4">
+        <a href="assets/booking-demo.mp4">Открыть видео онлайн-записи</a>
+      </video>
+    </div>
+  </section>
+
   <section class="block" id="works">
     <div class="block-head reveal"><div><div class="eyebrow">Работы</div><h2>Сайты, которые я сделал</h2></div><p id="worksNote"></p></div>
     <div id="cases"></div>
+    <details class="all-works" id="allWorks">
+      <summary>Все работы</summary>
+      <div id="moreCases"></div>
+    </details>
   </section>
 
   <section class="block" id="services">
-    <div class="block-head reveal"><div><div class="eyebrow">Услуги и цены</div><h2>Что могу сделать для вас</h2></div><p>Точную цену назову, когда увижу задачу. Демо – бесплатно.</p></div>
+    <div class="block-head reveal"><div><div class="eyebrow">Услуги и цены</div><h2>Пакеты разработки сайтов</h2></div><p>Стоимость мини-приложения рассчитаю отдельно после обсуждения задачи.</p></div>
     <ul class="price reveal" id="price"></ul>
   </section>
 
@@ -187,8 +214,8 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   <section class="final reveal" id="write">
     <div>
       <div class="eyebrow" style="color:rgba(255,255,255,.6)">Написать</div>
-      <h2 id="finalTitle">Покажу демо вашего сайта</h2>
-      <p>Нажмите на мессенджер – сообщение уже набрано, останется отправить. Отвечаю в течение дня.</p>
+      <h2 id="finalTitle">Обсудим ваш проект</h2>
+      <p>Расскажите, чем занимается ваш бизнес и что нужно сделать: сайт, онлайн-запись или оба решения.</p>
       <div class="cta" data-cta></div>
     </div>
     <div class="chat" aria-hidden="true">
@@ -203,7 +230,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 <footer class="wrap"><span id="foot"></span><span></span><span>Сайт собран с Claude Code</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="data" type="application/json">{"name":"Анатолий Караулов","city":"по всей России","cityIn":"России","photo":"assets/photo.webp","palette":"Б","messengers":{"telegram":"KavNewBot","whatsapp":"79538886444","max":"https://max.ru/u/f9LHodD0cOIkaRTK8IHu3XqqA6Yo7V1cujLwDhw5flDx1Qu6RXmUBEVC8HE","bot":"https://t.me/vibesite_seller_bot"},"message":"Здравствуйте! Хочу заказать сайт. Посмотрел ваши работы на витрине – расскажите, как начать?","services":[{"title":"Сайт-одностраничник","desc":"Сайт под ключ: оффер, услуги, цены, кнопка связи.","price":"от 7 000 ₽"},{"title":"Перенос на Тильду","desc":"Переношу готовый сайт в Тильду и подключаю домен.","price":"от 3 000 ₽"},{"title":"Доработки","desc":"Правки текстов, блоков и картинок на готовом сайте.","price":"по запросу"}],"cases":[{"title":"Брутал Фло","niche":"цветы с доставкой","city":"Новосибирск","url":"https://avknob-jpg.github.io/brutal-flo/","folder":"D:\\Claude Code\\novosibirsk-cvety-15519067162-demo","kind":"demo","about":"Одностраничник цветочной студии: каталог букетов и заказ в один клик.","desktop":"assets/case-avknob-jpg-github-io-brutal-flo-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-brutal-flo-mobile.webp"},{"title":"Гудлак","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/gudlak/","folder":"D:\\Claude Code\\novosibirsk-nogti-212343420108-demo","kind":"demo","about":"Сайт студии маникюра: услуги, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-gudlak-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-gudlak-mobile.webp"},{"title":"Noak Nails","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/noak-nails/","folder":"D:\\Claude Code\\novosibirsk-nogti-41153958947-demo","kind":"demo","about":"Сайт студии маникюра с портфолио работ и записью.","desktop":"assets/case-avknob-jpg-github-io-noak-nails-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-noak-nails-mobile.webp"},{"title":"Клиника Артура Арменовича","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/dent-artur-nsk/","folder":"D:Claude Code\novosibirsk-stomatologiya-70000001070291221-demo","kind":"demo","about":"Сайт стоматологической клиники: услуги, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-dent-artur-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-dent-artur-nsk-mobile.webp"},{"title":"АРТ Смайл","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/art-smile-stomatologiya-nsk/","folder":"D:\\Claude Code\\novosibirsk-stomatologiya-70000001022125338-demo","kind":"demo","about":"Сайт стоматологии: лечение, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-mobile.webp"},{"title":"Студия танцев «Пульс»","niche":"студия танцев","city":"Новосибирск","url":"https://avknob-jpg.github.io/pulse-demo/","folder":"D:\\Claude Code\\pulse-demo","kind":"demo","about":"Сайт студии танцев: направления, расписание, пробное занятие.","mobile":"assets/case-avknob-jpg-github-io-pulse-demo-mobile.webp","desktop":"assets/case-avknob-jpg-github-io-pulse-demo-desktop.webp"},{"title":"Перфоманс авто","niche":"детейлинг","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-performans/","folder":"D:\\Claude Code\\охота\\novosibirsk-avtomoyka\\perfomans","kind":"demo","about":"Сайт детейлинг-центра: услуги, цены и заявка на расчёт.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-performans-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-performans-mobile.webp"},{"title":"Тануки","niche":"детейлинг","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-tanuki/","folder":"D:\\Claude Code\\охота\\novosibirsk-avtomoyka\\tanuki","kind":"demo","about":"Сайт детейлинг-студии: работы, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-mobile.webp"},{"title":"Кватро Моторс","niche":"автосервис Audi","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-kvatro-motors/","folder":"D:\\Claude Code\\охота\\novosibirsk-avtoservis\\09-kvatro-motors-demo","kind":"demo","about":"Сайт сервиса Audi: услуги, диагностика и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-mobile.webp"},{"title":"Pitstop","niche":"автосервис","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-pitstop/","folder":"D:\\Claude Code\\охота\\novosibirsk-avtoservis\\23-pitstop-demo","kind":"demo","about":"Сайт автосервиса: ходовая, диагностика, ТО и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-mobile.webp"}]}</script>
+<script id="data" type="application/json">{"name":"Анатолий Караулов","city":"по всей России","cityIn":"России","photo":"assets/photo.webp","palette":"Б","messengers":{"telegram":"KavNewBot","whatsapp":"79538886444","max":"https://max.ru/u/f9LHodD0cOIkaRTK8IHu3XqqA6Yo7V1cujLwDhw5flDx1Qu6RXmUBEVC8HE","bot":"https://t.me/vibesite_seller_bot"},"message":"Здравствуйте! Хочу обсудить проект для моего бизнеса.","services":[{"title":"Сайт-одностраничник","desc":"Сайт под ключ: оффер, услуги, цены, кнопка связи.","price":"от 7 000 ₽"},{"title":"Перенос на Тильду","desc":"Переношу готовый сайт в Тильду и подключаю домен.","price":"от 3 000 ₽"},{"title":"Доработки","desc":"Правки текстов, блоков и картинок на готовом сайте.","price":"по запросу"}],"cases":[{"title":"Брутал Фло","niche":"цветы с доставкой","city":"Новосибирск","url":"https://avknob-jpg.github.io/brutal-flo/","kind":"demo","about":"Одностраничник цветочной студии: каталог букетов и заказ в один клик.","desktop":"assets/case-avknob-jpg-github-io-brutal-flo-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-brutal-flo-mobile.webp"},{"title":"Гудлак","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/gudlak/","kind":"demo","about":"Сайт студии маникюра: услуги, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-gudlak-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-gudlak-mobile.webp"},{"title":"Noak Nails","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/noak-nails/","kind":"demo","about":"Сайт студии маникюра с портфолио работ и записью.","desktop":"assets/case-avknob-jpg-github-io-noak-nails-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-noak-nails-mobile.webp"},{"title":"Клиника Артура Арменовича","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/dent-artur-nsk/","kind":"demo","about":"Сайт стоматологической клиники: услуги, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-dent-artur-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-dent-artur-nsk-mobile.webp"},{"title":"АРТ Смайл","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/art-smile-stomatologiya-nsk/","kind":"demo","about":"Сайт стоматологии: лечение, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-mobile.webp"},{"title":"Студия танцев «Пульс»","niche":"студия танцев","city":"Новосибирск","url":"https://avknob-jpg.github.io/pulse-demo/","kind":"demo","about":"Сайт студии танцев: направления, расписание, пробное занятие.","mobile":"assets/case-avknob-jpg-github-io-pulse-demo-mobile.webp","desktop":"assets/case-avknob-jpg-github-io-pulse-demo-desktop.webp"},{"title":"Перфоманс авто","niche":"детейлинг","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-performans/","kind":"demo","about":"Сайт детейлинг-центра: услуги, цены и заявка на расчёт.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-performans-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-performans-mobile.webp"},{"title":"Тануки","niche":"детейлинг","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-tanuki/","kind":"demo","about":"Сайт детейлинг-студии: работы, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-mobile.webp"},{"title":"Кватро Моторс","niche":"автосервис Audi","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-kvatro-motors/","kind":"demo","about":"Сайт сервиса Audi: услуги, диагностика и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-mobile.webp"},{"title":"Pitstop","niche":"автосервис","city":"Новосибирск","url":"https://avknob-jpg.github.io/novosibirsk-pitstop/","kind":"demo","about":"Сайт автосервиса: ходовая, диагностика, ТО и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-mobile.webp"}]}</script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById('data').textContent);
@@ -215,8 +242,6 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 
   $('brandInit').textContent = init; $('brandName').textContent = D.name;
   $('hello').innerHTML = `${ava}<span>Привет, я ${esc(first)}</span>`;
-  $('h1').innerHTML = D.h1 || `Сайты для малого бизнеса${D.city ? ` в <em>${esc(D.cityIn || D.city)}</em>` : ''}`;
-  $('lead').textContent = D.lead || 'Соберу готовое демо вашего сайта до разговора – вы смотрите результат, а потом решаете.';
   $('chatAva').innerHTML = ava; $('chatName').textContent = D.name;
   $('bubble').textContent = D.message;
   $('foot').textContent = `© ${new Date().getFullYear()} ${D.name}${D.city ? ', ' + D.city : ''}`;
@@ -265,7 +290,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   else { fan.classList.add('empty'); fan.textContent = 'Здесь появятся ваши работы: скажите Клоду «добавь в витрину сайт …»'; }
 
   const story = (c) => [['Задача', c.task], ['Что сделал', c.did], ['Результат', c.result]].filter(([, v]) => v).map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
-  $('cases').innerHTML = cases.map((c, i) => `
+  const renderCases = (items) => items.map((c, i) => `
     <article class="case reveal">
       <div class="devices${c.desktop ? '' : ' solo'}">
         ${c.desktop ? `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc((c.url || '').replace(/^https?:\/\//, ''))}</span></div><img src="${esc(c.desktop)}" alt="Сайт ${esc(c.title)}" loading="lazy"></div>` : ''}
@@ -279,6 +304,12 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
         ${c.url ? `<a class="open" href="${esc(c.url)}" target="_blank" rel="noopener">Открыть сайт →</a>` : ''}
       </div>
     </article>`).join('') || '<p style="color:var(--ink-3)">Работы появятся здесь.</p>';
+
+  const featured = ['Брутал Фло', 'Студия танцев «Пульс»', 'Кватро Моторс']
+    .map((title) => cases.find((item) => item.title === title)).filter(Boolean);
+  $('cases').innerHTML = renderCases(featured);
+  $('moreCases').innerHTML = renderCases(cases.filter((item) => !featured.includes(item)));
+  $('allWorks').hidden = cases.length === featured.length;
 
   $('price').innerHTML = (D.services || []).map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.desc || '')}</p><span class="sum">${esc(s.price || 'по запросу')}</span></li>`).join('');
   $('steps').innerHTML = (D.steps || [
