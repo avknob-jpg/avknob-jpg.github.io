@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avknob-jpg.github.io/sitemap.xml
