@@ -152,6 +152,14 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 
 
 footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{text-decoration:underline;text-underline-offset:.15em}
+.footer-info p,.footer-terms p{margin:0 0 4px}
+.footer-terms,.footer-policy{flex-basis:100%;color:var(--ink-2)}
+.footer-terms,.footer-policy{border-top:1px solid var(--line);padding-top:14px}
+.footer-terms h2,.footer-policy h2{font:700 15px/1.4 var(--body);margin:0 0 5px;color:var(--ink)}
+.footer-policy summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;color:var(--accent);font-weight:700}
+.footer-policy p,.footer-terms p{max-width:74ch}
+.footer-policy h2{margin-top:16px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-size:15px;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;max-width:calc(100% - 32px);visibility:hidden}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .motion .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -253,7 +261,29 @@ h1,h2,h3{overflow-wrap:anywhere}
   </section>
 </main>
 
-<footer class="wrap"><span>Исполнитель: самозанятый Караулов Анатолий Васильевич</span><span id="foot"></span></footer>
+<footer class="wrap">
+  <div class="footer-info">
+    <p>Самозанятый Караулов Анатолий Васильевич · ИНН 540905272465</p>
+    <a href="mailto:uzso-to@ya.ru">uzso-to@ya.ru</a>
+  </div>
+  <span id="foot"></span>
+  <section class="footer-terms" aria-labelledby="payment-title">
+    <h2 id="payment-title">Условия оплаты</h2>
+    <p>Оплата переводом на банковскую карту. Размер фиксированной предоплаты за проект или услугу согласуем до начала работы. Возможна оплата в два этапа: 50% авансом до начала работ и 50% по завершении.</p>
+  </section>
+  <details class="footer-policy" id="privacy">
+    <summary>Политика обработки персональных данных</summary>
+    <p><strong>Оператор</strong> - самозанятый Караулов Анатолий Васильевич, ИНН 540905272465. Для запросов об обработке данных пишите на <a href="mailto:uzso-to@ya.ru">uzso-to@ya.ru</a>.</p>
+    <h2>Обращения и заявки</h2>
+    <p>На витрине нет формы заявки. Для обсуждения проекта можно написать по электронной почте или в мессенджере. Оператор обрабатывает адрес почты или имя профиля, обратный контакт и сведения, которые вы указываете в сообщении. Они используются для ответа на обращение, обсуждения заказа и исполнения договора, если он заключён. CRM для заявок не используется.</p>
+    <h2>Хранение обращений</h2>
+    <p>Обращения, поступившие по электронной почте, хранятся 6 месяцев с даты получения. Переписка в мессенджере ведётся в выбранном сервисе. Условия хранения данных самим сервисом определяются его политикой.</p>
+    <h2>Внешние сервисы и демо</h2>
+    <p>Витрина размещена на GitHub Pages и загружает веб-шрифты с Google Fonts. Кнопки связи открывают сторонние мессенджеры. Демо автосервиса предназначено для вымышленных данных и сохраняет пробные записи в браузере пользователя.</p>
+    <h2>Запросы о персональных данных</h2>
+    <p>Вы можете запросить сведения об обработке, уточнение данных, прекращение обработки или удаление в случаях, предусмотренных Федеральным законом № 152-ФЗ. Направьте запрос на указанную выше почту.</p>
+  </details>
+</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script id="data" type="application/json">{"name":"Анатолий Караулов","city":"по всей России","cityIn":"России","photo":"assets/photo.webp","palette":"Б","messengers":{"telegram":"KavNewBot","whatsapp":"79538886444","max":"https://max.ru/u/f9LHodD0cOIkaRTK8IHu3XqqA6Yo7V1cujLwDhw5flDx1Qu6RXmUBEVC8HE","bot":"https://t.me/vibesite_seller_bot"},"message":"Здравствуйте! Хочу обсудить проект для моего бизнеса.","services":[{"title":"Сайт-одностраничник","desc":"Сайт под ключ: оффер, услуги, цены, кнопка связи.","price":"от 7 000 ₽"},{"title":"Перенос на Тильду","desc":"Переношу готовый сайт в Тильду и подключаю домен.","price":"от 3 000 ₽"},{"title":"Доработки","desc":"Правки текстов, блоков и картинок на готовом сайте.","price":"по запросу"}],"cases":[{"title":"Брутал Фло","niche":"цветы с доставкой","city":"Новосибирск","url":"https://avknob-jpg.github.io/brutal-flo/","kind":"demo","about":"Одностраничник цветочной студии: каталог букетов и заказ в один клик.","desktop":"assets/case-avknob-jpg-github-io-brutal-flo-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-brutal-flo-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Гудлак","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/gudlak/","kind":"demo","about":"Сайт студии маникюра: услуги, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-gudlak-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-gudlak-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Noak Nails","niche":"студия маникюра","city":"Новосибирск","url":"https://avknob-jpg.github.io/noak-nails/","kind":"demo","about":"Сайт студии маникюра с портфолио работ и записью.","desktop":"assets/case-avknob-jpg-github-io-noak-nails-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-noak-nails-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Клиника Артура Арменовича","niche":"стоматология","city":"Новосибирск","url":"https://avknob-jpg.github.io/dent-artur-nsk/","kind":"demo","about":"Сайт стоматологической клиники: услуги, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-dent-artur-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-dent-artur-nsk-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"АРТ Смайл","niche":"стоматология","city":"Новосибирск","kind":"demo","about":"Сайт стоматологии: лечение, цены и запись на приём.","desktop":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-art-smile-stomatologiya-nsk-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Студия танцев «Пульс»","niche":"студия танцев","city":"Новосибирск","url":"https://avknob-jpg.github.io/pulse-demo/","kind":"demo","about":"Сайт студии танцев: направления, расписание, пробное занятие.","mobile":"assets/case-avknob-jpg-github-io-pulse-demo-mobile.webp","desktop":"assets/case-avknob-jpg-github-io-pulse-demo-desktop.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Перфоманс авто","niche":"детейлинг","city":"Новосибирск","kind":"demo","about":"Сайт детейлинг-центра: услуги, цены и заявка на расчёт.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-performans-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-performans-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Тануки","niche":"детейлинг","city":"Новосибирск","kind":"demo","about":"Сайт детейлинг-студии: работы, цены и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-tanuki-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Кватро Моторс","niche":"автосервис Audi","city":"Новосибирск","kind":"demo","about":"Сайт сервиса Audi: услуги, диагностика и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-kvatro-motors-mobile.webp","desktopWidth":1200,"mobileWidth":546},{"title":"Pitstop","niche":"автосервис","city":"Новосибирск","kind":"demo","about":"Сайт автосервиса: ходовая, диагностика, ТО и запись.","desktop":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-desktop.webp","mobile":"assets/case-avknob-jpg-github-io-novosibirsk-pitstop-mobile.webp","desktopWidth":1200,"mobileWidth":546}]}</script>
