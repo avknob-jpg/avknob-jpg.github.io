@@ -24,6 +24,7 @@ const sections = {
   owner:{ calendar:'Календарь', campaigns:'Рассылки', integrations:'Интеграции' }
 };
 const storageKey = 'auto-service-prototype-v2';
+const demoPhone = '+7 000 000-00-00';
 const dateLabel = new Intl.DateTimeFormat('ru-RU',{ day:'numeric', month:'long', weekday:'short' });
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
 const time = n => String(Math.floor(n / 60)).padStart(2,'0') + ':' + String(n % 60).padStart(2,'0');
@@ -50,14 +51,24 @@ const initial = {
   reminders:{ maintenance:true, tires:true }
 };
 function load() {
-  try { return JSON.parse(localStorage.getItem(storageKey)) || structuredClone(initial); }
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(storageKey)); }
   catch { return structuredClone(initial); }
+  if (!saved) return structuredClone(initial);
+
+  const legacyVisits = saved.visits.filter(visit => Object.hasOwn(visit,'phone'));
+  if (legacyVisits.length) {
+    legacyVisits.forEach(visit => { delete visit.phone; });
+    try { localStorage.setItem(storageKey,JSON.stringify(saved)); }
+    catch { /* The current view still excludes legacy phone numbers. */ }
+  }
+  return saved;
 }
 let state = load();
 let role = 'client';
 let section = 'booking';
 let filter = { branch:'north', day:dates[0] };
-let draft = { ...filter, service:'service', master:'ivan', car:'demo', start:null, name:'', phone:'' };
+let draft = { ...filter, service:'service', master:'ivan', car:'demo', start:null, name:'' };
 let estimate = 'service';
 let focusVisit = '';
 function feedback(message, error = false) {
@@ -138,7 +149,7 @@ function booking() {
       (slots || '</div><p class="muted">Свободных окон нет. Выберите другой день или мастера.</p><div>') + '</div></fieldset>' +
       select('car','Автомобиль',state.cars,draft.car) + '<div class="fields">' +
       input('name','Имя','required maxlength="60" value="' + esc(draft.name) + '"') +
-      input('phone','Телефон','required type="tel" maxlength="24" placeholder="+7 900 000-00-00" value="' + esc(draft.phone) + '"') + '</div>',
+      '<div><strong>Тестовый телефон</strong><p class="muted">' + demoPhone + '</p></div></div>',
       'Подтвердить запись')) + panel('Ваш визит',
       '<strong>' + service.name + ' · ' + service.minutes + ' мин</strong><p>' + detail + '</p><p>' + labelDate(draft.day) +
       (draft.start === null ? ' · выберите время' : ' · ' + time(draft.start)) + '</p><p class="price">' + money(service.price) + '</p>', 'dark') + '</div>';
@@ -196,7 +207,7 @@ function job(row) {
     '</div>';
   return panel('Заказ-наряд ' + row.number,'<div class="between"><strong>' + visitName(row) + '</strong><span class="status">' + statuses[row.status] +
     '</span></div><p>' + visitTime(row) + '</p><p class="muted">' + visitPlace(row) + ' · ' + esc(find(state.cars,row.car)?.name) + '</p>' +
-    (role === 'staff' ? '<p>' + esc(row.name) + ' · ' + esc(row.phone) + '</p>' : '') + parts +
+    (role === 'staff' ? '<p>' + esc(row.name) + ' · ' + demoPhone + '</p>' : '') + parts +
     (role === 'staff' && !closed ? employee : '') + extras(row) +
     (closed ? '' : chat(row)) + (role === 'client' ? payments(row) : '<p>Оплачено ' + money(paidAmount(row)) + '</p>'));
 }
@@ -380,9 +391,6 @@ const forms = {
   booking(data) {
     if (draft.start === null) throw Error('Выберите время.');
     const name = required(data,'name');
-    const phone = required(data,'phone');
-    const digits = phone.replace(/\D/g,'');
-    if (!/^\+?[\d ()-]+$/.test(phone) || digits.length < 10 || digits.length > 15) throw Error('Введите телефон из 10–15 цифр.');
     const service = find(services,draft.service);
     const id = uid();
     const saved = mutate(next => {
@@ -391,13 +399,13 @@ const forms = {
       if (!candidate || new Date(draft.day + 'T' + time(draft.start)) <= new Date()) throw Error('Окно недоступно. Выберите другое время.');
       if (!find(next.cars,draft.car)) throw Error('Выберите автомобиль из гаража.');
       const number = 101 + next.visits.filter(row => row.status !== 'blocked').length;
-      const row = { ...candidate,id,number,name,phone,price:service.price,status:'booked',extras:[],parts:[],payments:[],chat:[] };
+      const row = { ...candidate,id,number,name,price:service.price,status:'booked',extras:[],parts:[],payments:[],chat:[] };
       next.visits.push(row);
       notify(next,'Запись подтверждена',visitName(row) + ' · ' + visitTime(row) + ' · ' + visitPlace(row));
     });
     if (saved) {
       filter = { branch:draft.branch, day:draft.day };
-      draft = { ...draft, start:null, name:'', phone:'' };
+      draft = { ...draft, start:null, name:'' };
       focusVisit = id;
       setPage('repairs','Пробная запись подтверждена. Ваш визит появился в календаре сотрудника.');
     }
@@ -482,7 +490,7 @@ document.addEventListener('click',event => {
 });
 document.addEventListener('input',event => {
   const { target } = event;
-  if (target.form?.dataset.form === 'booking' && ['name','phone'].includes(target.name)) draft[target.name] = target.value;
+  if (target.form?.dataset.form === 'booking' && target.name === 'name') draft.name = target.value;
 });
 document.addEventListener('change',event => {
   const { target } = event;
